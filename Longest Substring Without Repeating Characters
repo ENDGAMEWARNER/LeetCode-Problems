@@ -1,0 +1,28 @@
+This file contains C++ code of the LeetCode problem Longgest Substring Without Repeating Characters
+
+Solution
+1. My idea was to store each new character in an unordered map with their index values.
+2. Integer d stores the index value of the last occured duplicate character, while l counts the length of substring without repeating characters.
+
+------------------------------------------------------|
+
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) { 
+        if(s.size()==0) return 0;
+        unordered_map<char,int>mp;
+        int ans = 1, l = 0, d = 0;
+        for(int i = 0; i < s.size(); i++){
+            if(mp.find(s[i]) != mp.end()){
+                if(mp[s[i]]<d) ans = max(ans,i-d);
+                else ans = max(ans,i-mp[s[i]]);
+                d = max(d,mp[s[i]]);
+                l=i-d-1;
+            }
+            mp[s[i]] = i;
+            l++;
+            ans = max(ans,l);
+        }
+        return ans;
+    }
+};
